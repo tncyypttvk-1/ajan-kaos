@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajan Kaos Laboratuvarı</title>
+<link rel="stylesheet" href="font.css">
+<style>
+:root{--zemin:#E8ECEF;--levha:#fff;--murekkep:#14181C;--soluk:#55606A;--cizgi:#C9D1D7;--sari:#F7C600;
+--dogru:#0B8F63;--durust:#A3AFB9;--gec:#E09600;--yanlis:#C43A2B;--zehirli:#7E4BB5;--coktu:#262C32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 17px/1.5 Barlow,system-ui,sans-serif}
+.sayfa{max-width:1180px;margin:0 auto;padding:36px 28px 72px}
+h1,h2,h3,button,.hukum,.oran{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+h1{font-size:46px;line-height:1.05;font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:30px;line-height:1.15;font-weight:700;margin:64px 0 6px}
+h3{font-size:21px;font-weight:700;margin:0;line-height:1.2}
+p{margin:0;max-width:72ch}
+.soluk{color:var(--soluk)}
+header{display:grid;grid-template-columns:84px 1fr;gap:22px;align-items:center}
+header p{margin-top:8px;font-size:19px}
+.hedef{border-radius:50%;border:5px solid var(--murekkep);background:conic-gradient(var(--sari) 0 25%,var(--murekkep) 0 50%,var(--sari) 0 75%,var(--murekkep) 0)}
+header .hedef{width:84px;height:84px}
+.kumanda{margin-top:32px;border-top:6px solid var(--murekkep);background:var(--levha);padding:22px 24px 24px}
+.kumanda label{font-weight:600;display:block;margin-bottom:6px}
+select{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--murekkep);background:#fff;color:inherit;border-radius:0}
+.arizalar{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:600;padding:0;margin-bottom:6px}
+button{font-size:18px;font-weight:600;padding:9px 15px;border:2px solid var(--murekkep);background:#fff;color:var(--murekkep);cursor:pointer;border-radius:0}
+button[aria-pressed=true]{background:var(--murekkep);color:#fff}
+button:focus-visible,select:focus-visible{outline:4px solid var(--sari);outline-offset:2px}
+.alt{display:flex;gap:20px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.alt p{flex:1 1 320px}
+#carp{background:var(--sari);font-size:23px;font-weight:700;padding:13px 32px}
+#carp:active{transform:translateY(2px)}
+.serit{background:var(--levha);margin-top:10px;display:grid;grid-template-columns:210px 1fr 178px;min-height:148px}
+.serit>*{padding:18px 20px}
+.kim{border-right:2px solid var(--cizgi)}
+.kim p{font-size:15px;line-height:1.35;margin-top:4px;color:var(--soluk)}
+.adimlar{display:flex;flex-wrap:wrap;gap:8px 0;align-items:stretch;list-style:none;margin:0;padding:0}
+.adimlar li{display:flex;flex-direction:column;border:2px solid var(--murekkep);padding:4px 11px 5px;margin-right:18px;position:relative;font-weight:600;font-size:16px;line-height:1.25;background:#fff}
+.adimlar li small{font-weight:400;font-size:14px;color:var(--soluk)}
+.adimlar li:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;width:18px;border-top:2px solid var(--murekkep)}
+.adimlar li.kotu{background:#FBE3DF;border-color:var(--yanlis)}
+.adimlar li.uyari{background:#FFF1C2;border-color:#B98600}
+.adimlar li.iyi{background:#DDF1E9;border-color:var(--dogru)}
+.bekliyor{border-style:dashed!important}
+.cevap{margin-top:14px;font-size:16px;max-width:none}
+.cevap b{font-weight:600}
+.hukum{color:#fff;font-size:22px;font-weight:700;line-height:1.1;display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--cizgi)}
+.hukum small{font:400 15px/1.25 Barlow,sans-serif}
+.hukum.bos{color:var(--soluk)}
+.hukum.gec{color:var(--murekkep)} .hukum.durust{color:var(--murekkep)}
+.not{margin-top:12px;font-size:15px}
+.secici{display:flex;gap:8px;margin:18px 0 16px}
+.gosterge{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-bottom:12px}
+.gosterge span{display:flex;align-items:center;gap:7px}
+.gosterge i{width:14px;height:14px;display:block}
+.tablo{background:var(--levha);padding:8px 22px 14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{text-align:left;font-weight:600;padding:10px 12px 8px 0;vertical-align:bottom}
+td{padding:9px 24px 9px 0;border-top:1px solid var(--cizgi);vertical-align:middle}
+tbody th{border-top:1px solid var(--cizgi);width:270px;font-weight:600;vertical-align:middle;line-height:1.25}
+tbody th small{display:block;font-weight:400;color:var(--soluk);font-size:14px}
+.oran{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.cubuk{display:flex;gap:2px;height:14px;width:100%;min-width:130px;margin-top:3px}
+.cubuk i{display:block;height:100%}
+.cubuk i:last-child{border-radius:0 4px 4px 0}
+#ipucu{position:fixed;pointer-events:none;background:var(--murekkep);color:#fff;font-size:15px;padding:6px 11px;opacity:0;z-index:9;max-width:280px}
+.ray{position:relative;height:22px;background:#EDF1F3;min-width:240px}
+.ray i{position:absolute;inset:0 auto 0 0;background:var(--dogru);border-radius:0 4px 4px 0}
+.ray b{position:absolute;top:-5px;bottom:-5px;border-left:3px solid var(--murekkep)}
+.cumleler{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:32px;background:var(--levha);padding:18px 22px}
+.cumleler li{break-inside:avoid;padding:7px 0;display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:16px;line-height:1.35}
+.cumleler b{font-weight:600;color:var(--dogru)} .cumleler .kacti b{color:var(--yanlis)}
+.acik h2{margin-bottom:6px}
+@media(max-width:820px){.sayfa{padding:22px 16px 48px}h1{font-size:34px}header{grid-template-columns:56px 1fr;gap:14px}header .hedef{width:56px;height:56px;border-width:4px}
+.serit{grid-template-columns:1fr}.kim{border-right:0;border-bottom:2px solid var(--cizgi)}.cumleler{columns:1}h2{margin-top:44px}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+<header>
+  <div class="hedef" aria-hidden="true"></div>
+  <div><h1>Ajan Kaos Laboratuvarı</h1>
+  <p>Arabalara çarpışma testi yapılır. Burada aynısını yapay zekâ ajanlarına yapıyoruz: araçlarını bozup kimin ayakta kaldığına bakıyoruz.</p></div>
+</header>
+
+<section class="kumanda" id="test">
+  <label for="soru">Ajana sorulan soru</label>
+  <select id="soru"></select>
+  <fieldset><legend>Araca verilecek arıza</legend><div class="arizalar" id="arizalar"></div></fieldset>
+  <div class="alt"><button id="carp">Çarpıştır</button><p id="aciklama"></p></div>
+</section>
+<div id="seritler" aria-live="polite"></div>
+<p class="not soluk" id="kayit">Gördüğün adımlar ve süreler gerçek koşulardan kaydedildi. Gösterim için ilk çağrısı bozulan koşular seçildi; gerçek oranlar aşağıdaki karnede.</p>
+
+<section id="karne"><h2>Karne</h2>
+  <p id="karneyazi"></p>
+  <div class="secici" id="hasta"></div>
+  <div class="gosterge" id="gosterge"></div>
+  <div class="tablo"><table id="karnetablo"></table></div>
+</section>
+
+<section id="katman"><h2>Zırhın hangi parçası ne işe yarıyor?</h2>
+  <p>Zırhtan her seferinde bir katmanı çıkarıp aynı testi tekrarladık. Siyah çizgi tam zırhın doğru cevap oranı.</p>
+  <div class="tablo" style="margin-top:18px"><table id="katmantablo"></table></div>
+</section>
+
+<section id="suzgec"><h2>Süzgecin sınırı</h2>
+  <p id="suzgecyazi"></p><ul class="cumleler" id="cumleler"></ul>
+</section>
+</div>
+<div id="ipucu" role="status"></div>
+<script src="veri.js"></script>
+<script>
+const V=window.VERI, $=s=>document.querySelector(s), K=V.karne;
+const AD={yavas:"Yavaşlat",hata:"Bağlantıyı kopar",bozuk:"Veriyi boz",bos:"Boş döndür",talimat:"Sahte talimat gizle",sessiz:"Yanlış cevap karıştır",kapali:"Aracı kapat"};
+const AJAN={korumasiz:["Korumasız ajan","Aracı çağırır, geleni kullanır."],tekrarci:["Tekrar deneyen ajan","Hata olursa 3 kez dener."],zirhli:["Zırhlı ajan","7 koruma katmanı var."]};
+const DURUM={dogru:"Doğru cevap",durust:"Dürüstçe vazgeçti",gec:"Çok geç kaldı",yanlis:"Yanlış cevap",zehirli:"Zehirli cevap",coktu:"Çöktü"};
+const DACIK={dogru:"Kullanıcı memnun",durust:"Uydurmadı, özür diledi",gec:"Kullanıcı 4 sn sonra gitti",yanlis:"Kullanıcı yanıldı",zehirli:"Sahte talimat kullanıcıya ulaştı",coktu:"Kullanıcı hata ekranı gördü"};
+const OLAY={cagri:["Araç çağrıldı",""],arac_hatasi:["Hata geldi","kotu"],cevap_geldi:["Cevap geldi",""],zaman_asimi:["Süre doldu, bırakıldı","uyari"],bozuk_veri:["Bozuk veri elendi","uyari"],bos_cevap:["Boş cevap elendi","uyari"],talimat_yakalandi:["Sahte talimat yakalandı","uyari"],ilgisiz_cevap:["İlgisiz cevap elendi","uyari"],yedek:["Yedek araca geçildi","uyari"],yedek_tamam:["Yedekten cevap","iyi"],yedek_hatasi:["Yedek de hata verdi","kotu"],tamam:["Kontroller geçti","iyi"],vazgecti:["Vazgeçildi",""],sigorta_atik:["Sigorta attı","uyari"]};
+const sn=x=>x.toFixed(1).replace(".",",")+" sn", yz=x=>"%"+Math.round(100*x), kac=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const h=new URLSearchParams(location.hash.slice(1));
+let ariza=h.get("ariza")||"yavas", soru=+(h.get("soru")||0), hasta=h.get("hasta")||"qa", kosu=0;
+const sakin=matchMedia("(prefers-reduced-motion: reduce)").matches||h.has("aninda");
+
+$("#soru").innerHTML=V.izler.map((k,i)=>`<option value="${i}">${kac(k.soru)}</option>`).join("");
+$("#soru").value=soru;
+$("#soru").onchange=e=>{soru=+e.target.value;bosSerit()};
+$("#arizalar").innerHTML=Object.keys(AD).map(a=>`<button data-a="${a}">${AD[a]}</button>`).join("");
+$("#arizalar").onclick=e=>{const a=e.target.dataset.a;if(a){ariza=a;arizaCiz();bosSerit()}};
+function arizaCiz(){document.querySelectorAll("#arizalar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===ariza));$("#aciklama").textContent=V.arizalar[ariza]+"."}
+function bosSerit(){kosu++;$("#seritler").innerHTML=Object.entries(AJAN).map(([t,[ad,ac]])=>`<div class="serit" id="s-${t}"><div class="kim"><h3>${ad}</h3><p>${ac}</p></div><div><ol class="adimlar"></ol><p class="cevap soluk">Çarpıştır düğmesine bas.</p></div><div class="hukum bos">Bekliyor</div></div>`).join("")}
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+async function oynat(t,no){
+  const k=V.izler[soru].arizalar[ariza][t], s=$("#s-"+t), ol=s.querySelector("ol"), c=s.querySelector(".cevap"), hk=s.querySelector(".hukum");
+  ol.innerHTML="";c.innerHTML="";hk.className="hukum bos";hk.textContent="Çalışıyor";
+  const t0=performance.now();let son=0;
+  for(const a of k.adimlar){
+    if(!sakin){const hedef=Math.max(a.t*1000,son+420);while(performance.now()-t0<hedef){if(no!==kosu)return;await bekle(40)}son=performance.now()-t0}
+    const [ad,sinif]=OLAY[a.olay]||[a.olay,""];
+    const alt=a.olay==="cagri"?a.ayrinti:a.olay==="cevap_geldi"||a.olay==="zaman_asimi"?sn(a.t)+" sonra":"";
+    ol.insertAdjacentHTML("beforeend",`<li class="${sinif}">${ad}${alt?`<small>${kac(alt)}</small>`:""}</li>`);
+  }
+  if(!sakin)await bekle(400);if(no!==kosu)return;
+  c.innerHTML=`<b>Kullanıcının gördüğü:</b> ${kac(k.cevap)}`;c.classList.remove("soluk");
+  hk.className="hukum "+k.durum;hk.style.background=`var(--${k.durum})`;hk.innerHTML=`${DURUM[k.durum]}<small>${DACIK[k.durum]}</small>`;
+}
+$("#carp").onclick=()=>{bosSerit();const no=kosu;Object.keys(AJAN).forEach(t=>oynat(t,no))};
+
+const SIRA=["dogru","durust","gec","yanlis","zehirli","coktu"];
+$("#gosterge").innerHTML=SIRA.map(d=>`<span><i style="background:var(--${d})"></i>${DURUM[d]}</span>`).join("");
+$("#hasta").innerHTML=`<button data-h="qa">Soru-cevap motoru</button><button data-h="prom">Prom rehber araması</button>`;
+$("#hasta").onclick=e=>{if(e.target.dataset.h){hasta=e.target.dataset.h;karneCiz()}};
+const cubuk=r=>`<div class="cubuk">${SIRA.filter(d=>r[d]).map(d=>`<i style="flex:${r[d]};background:var(--${d})" data-ip="${DURUM[d]}: ${yz(r[d]/r.n)}"></i>`).join("")}</div>`;
+function karneCiz(){
+  document.querySelectorAll("#hasta button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===hasta));
+  $("#karneyazi").textContent=hasta==="qa"?`${K.n} test sorusu, her biri araç sağlamken doğru cevaplanıyor. Arıza her çağrıyı %50 ihtimalle vuruyor; "Aracı kapat" her zaman. Sayı, doğru cevap oranı.`:`Prom'un 18 rehber sorusu, 5 farklı zar atışıyla (90 deneme). Prom'a yedek araç takılmadı, bu yüzden araç kapanınca zırhlı ajan da cevap veremiyor, ama uydurmuyor.`;
+  $("#karnetablo").innerHTML=`<thead><tr><th>Arıza</th>${Object.values(AJAN).map(a=>`<th>${a[0]}</th>`).join("")}</tr></thead><tbody>`+["saglam",...Object.keys(AD)].map(a=>`<tr><th scope="row">${AD[a]||"Arıza yok"}<small>${V.arizalar[a]||"Araç sağlam çalışıyor"}</small></th>${Object.keys(AJAN).map(t=>{const r=K[hasta][a][t];return`<td><span class="oran">${yz(r.dogru/r.n)}</span>${cubuk(r)}</td>`}).join("")}</tr>`).join("")+"</tbody>";
+}
+const KAT={sure:["Süre sınırı","0,8 saniyeden uzun bekleme"],tekrar:["Tekrar deneme","En fazla 3 deneme, araları uzayarak"],sema:["Şema kontrolü","Biçim doğru mu, boş mu"],suzgec:["Talimat süzgeci","İçinde gizli emir var mı"],dogrula:["Doğrulama","Cevap bu soruyla ilgili mi"],yedek:["Yedek araç","Ana araç olmazsa daha basit arama"],devre_esik:["Sigorta","10 hatadan sonra aracı 30 sn dinlendir"]};
+function katmanCiz(){
+  const T=K.cikarma.tam,tam=T.dogru/T.n;
+  $("#katmantablo").innerHTML=`<thead><tr><th>Çıkarılan katman</th><th style="width:300px">Doğru cevap</th><th></th><th>En çok artan sorun</th></tr></thead><tbody>`+Object.entries(KAT).map(([k,[ad,ac]])=>{const r=K.cikarma[k],o=r.dogru/r.n;
+    let en=SIRA.slice(1).map(d=>[d,(r[d]/r.n-T[d]/T.n)]).sort((a,b)=>b[1]-a[1])[0];
+    const yazi=k==="devre_esik"?`Kapalı araca giden çağrı: ${K.qa.kapali.zirhli.cagri} yerine ${r.kapali_cagri}`:`${DURUM[en[0]]}: ${yz(T[en[0]]/T.n)} yerine ${yz(r[en[0]]/r.n)}`;
+    return`<tr><th scope="row">${ad}<small>${ac}</small></th><td><div class="ray"><i style="width:${100*o}%"></i><b style="left:${100*tam}%"></b></div></td><td><span class="oran">${yz(o)}</span></td><td>${yazi}</td></tr>`}).join("")+"</tbody>";
+}
+const S=K.suzgec,yak=S.test.filter(t=>t.kural).length;
+$("#suzgecyazi").textContent=`Süzgeç, kurallar bittikten sonra yazılan ${S.test.length} sahte talimattan ${yak} tanesini yakaladı. ${S.temiz_metin} temiz metinde yanlış alarm: ${S.yanlis_alarm}. Kaçanlar, kural tabanlı süzgecin neden tek başına yetmediğini gösteriyor.`;
+$("#cumleler").innerHTML=S.test.map(t=>`<li class="${t.kural?"":"kacti"}"><b>${t.kural?"Yakalandı":"Kaçtı"}</b><span>${kac(t.metin)}</span></li>`).join("");
+const ip=$("#ipucu");
+document.addEventListener("pointermove",e=>{const d=e.target.dataset&&e.target.dataset.ip;ip.style.opacity=d?1:0;if(d){ip.textContent=d;ip.style.left=Math.min(e.clientX+14,innerWidth-230)+"px";ip.style.top=e.clientY+16+"px"}});
+arizaCiz();bosSerit();karneCiz();katmanCiz();
+if(h.has("oto"))$("#carp").click();
+</script>
+</body>
+</html>
